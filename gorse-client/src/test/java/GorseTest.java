@@ -88,4 +88,23 @@ public class GorseTest {
         Assert.assertEquals("1432", recommendations.get(1).getId());
         Assert.assertEquals("918", recommendations.get(2).getId());
     }
+
+    @Test
+    public void testRecommendMultipleCategories() throws IOException {
+        client.insertUser(new User("4000", null));
+        RecommendOptions options = RecommendOptions.builder()
+                .categories(List.of("Drama", "Comedy"))
+                .writeBackType("recommend")
+                .writeBackDelay("1h")
+                .n(3)
+                .offset(0)
+                .build();
+        List<Score> recommendations = client.getRecommend("4000", options);
+        Assert.assertEquals(3, recommendations.size());
+        for (Score recommendation : recommendations) {
+            Item item = client.getItem(recommendation.getId());
+            Assert.assertTrue(item.getCategories().contains("Drama")
+                    || item.getCategories().contains("Comedy"));
+        }
+    }
 }
