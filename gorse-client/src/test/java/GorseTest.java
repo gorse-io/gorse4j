@@ -6,6 +6,7 @@ import org.junit.Test;
 import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GorseTest {
 
@@ -31,6 +32,17 @@ public class GorseTest {
         User resp = client.getUser("1000");
         Assert.assertEquals(user, resp);
 
+        Map<String, Object> labels = Map.of("profile", Map.of("keep", "yes", "obsolete", "old"));
+        client.updateUser("1000", Map.of("Labels", labels));
+        Assert.assertEquals(labels, client.getUser("1000").getLabels());
+
+        Map<String, Object> profile = new LinkedHashMap<>();
+        profile.put("obsolete", null);
+        profile.put("new", "value");
+        client.updateUser("1000", Map.of("Labels", Map.of("profile", profile)), true);
+        resp = client.getUser("1000");
+        Assert.assertEquals(Map.of("profile", Map.of("keep", "yes", "new", "value")), resp.getLabels());
+
         client.deleteUser("1000");
         Assert.assertThrows(IOException.class, () -> {
             client.getUser("1000");
@@ -47,6 +59,17 @@ public class GorseTest {
         client.insertItem(item);
         Item resp = client.getItem("2000");
         Assert.assertEquals(item, resp);
+
+        Map<String, Object> labels = Map.of("profile", Map.of("keep", "yes", "obsolete", "old"));
+        client.updateItem("2000", Map.of("Labels", labels));
+        Assert.assertEquals(labels, client.getItem("2000").getLabels());
+
+        Map<String, Object> profile = new LinkedHashMap<>();
+        profile.put("obsolete", null);
+        profile.put("new", "value");
+        client.updateItem("2000", Map.of("Labels", Map.of("profile", profile)), true);
+        resp = client.getItem("2000");
+        Assert.assertEquals(Map.of("profile", Map.of("keep", "yes", "new", "value")), resp.getLabels());
 
         client.deleteItem("2000");
         Assert.assertThrows(IOException.class, () -> {
