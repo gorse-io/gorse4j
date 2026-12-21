@@ -6,6 +6,7 @@ import org.junit.Test;
 import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GorseTest {
 
@@ -67,13 +68,16 @@ public class GorseTest {
         client.insertUser(new User("2000", null));
 
         Feedback fb1 = new Feedback("watch", "2000", "1", 1, "2024-06-01T00:00:00Z");
-        Feedback fb2 = new Feedback("watch", "2000", "1060", 2, "2024-06-01T00:00:00Z");
+        Feedback fb2 = new Feedback("watch", "2000", "1060", 2, "2024-06-01T00:00:00Z",
+                Map.of("device", "smartphone"), null);
         Feedback fb3 = new Feedback("watch", "2000", "11", 3, "2024-06-01T00:00:00Z");
 
         client.insertFeedback(List.of(fb1, fb2, fb3));
 
         List<Feedback> userFeedback = client.listFeedback("2000", "watch");
         Assert.assertEquals(3, userFeedback.size());
+        Feedback stored = userFeedback.stream().filter(f -> fb2.getItemId().equals(f.getItemId())).findFirst().orElseThrow();
+        Assert.assertEquals(fb2.getLabels(), stored.getLabels());
 
         client.deleteFeedback("watch", "2000", "1");
         userFeedback = client.listFeedback("2000", "watch");

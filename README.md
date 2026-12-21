@@ -21,6 +21,7 @@ Java SDK for gorse recommender system
 import io.gorse.gorse4j.*;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Main {
 
@@ -42,7 +43,8 @@ public class Main {
 
         // Insert feedback
         List<Feedback> feedbacks = List.of(
-                new Feedback("read", "100", "300", 1, "2022-11-20T13:55:27Z"),
+                new Feedback("read", "100", "300", 1, "2022-11-20T13:55:27Z",
+                        Map.of("device", "smartphone"), null),
                 new Feedback("read", "100", "400", 2, "2022-11-20T13:55:27Z")
         );
         client.insertFeedback(feedbacks);
