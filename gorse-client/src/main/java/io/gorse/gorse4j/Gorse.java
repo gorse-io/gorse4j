@@ -160,7 +160,7 @@ public class Gorse {
         try {
             HttpResponse<byte[]> response = client.send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
             if (response.statusCode() >= 400) {
-                throw new IOException("HTTP " + response.statusCode() + ": " + new String(response.body(), StandardCharsets.UTF_8));
+                throw new GorseException(response.statusCode(), new String(response.body(), StandardCharsets.UTF_8));
             }
             return mapper.readValue(response.body(), responseClass);
         } catch (InterruptedException e) {
