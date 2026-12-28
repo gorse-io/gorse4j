@@ -44,9 +44,8 @@ public class GorseTest {
         Assert.assertEquals(Map.of("profile", Map.of("keep", "yes", "new", "value")), resp.getLabels());
 
         client.deleteUser("1000");
-        Assert.assertThrows(IOException.class, () -> {
-            client.getUser("1000");
-        });
+        GorseException exception = Assert.assertThrows(GorseException.class, () -> client.getUser("1000"));
+        Assert.assertEquals(404, exception.getStatusCode());
     }
 
     @Test
@@ -72,9 +71,8 @@ public class GorseTest {
         Assert.assertEquals(Map.of("profile", Map.of("keep", "yes", "new", "value")), resp.getLabels());
 
         client.deleteItem("2000");
-        Assert.assertThrows(IOException.class, () -> {
-            client.getItem("2000");
-        });
+        GorseException exception = Assert.assertThrows(GorseException.class, () -> client.getItem("2000"));
+        Assert.assertEquals(404, exception.getStatusCode());
     }
 
     @Test
