@@ -46,6 +46,7 @@ public class GorseTest {
         client.deleteUser("1000");
         GorseException exception = Assert.assertThrows(GorseException.class, () -> client.getUser("1000"));
         Assert.assertEquals(404, exception.getStatusCode());
+        Assert.assertFalse(exception.getRequestId().isEmpty());
     }
 
     @Test
@@ -73,6 +74,7 @@ public class GorseTest {
         client.deleteItem("2000");
         GorseException exception = Assert.assertThrows(GorseException.class, () -> client.getItem("2000"));
         Assert.assertEquals(404, exception.getStatusCode());
+        Assert.assertFalse(exception.getRequestId().isEmpty());
     }
 
     @Test
