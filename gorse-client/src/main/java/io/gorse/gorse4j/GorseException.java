@@ -9,10 +9,6 @@ public class GorseException extends IOException {
     private final int statusCode;
     private final String requestId;
 
-    public GorseException(int statusCode, String body) {
-        this(statusCode, body, "");
-    }
-
     public GorseException(int statusCode, String body, String requestId) {
         super(body);
         this.requestId = requestId;
